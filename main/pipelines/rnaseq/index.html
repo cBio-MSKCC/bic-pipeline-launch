@@ -1,0 +1,1277 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cBio-MSKCC.github.io/bic-pipeline-launch/main/pipelines/rnaseq/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../musvar/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RNASeq - BIC Pipeline Launch</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rnaseq-pipeline" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BIC Pipeline Launch" class="md-header__button md-logo" aria-label="BIC Pipeline Launch" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BIC Pipeline Launch
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RNASeq
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cBio-MSKCC/bic-pipeline-launch" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cBio-MSKCC/bic-pipeline-launch
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BIC Pipeline Launch" class="md-nav__button md-logo" aria-label="BIC Pipeline Launch" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BIC Pipeline Launch
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cBio-MSKCC/bic-pipeline-launch" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cBio-MSKCC/bic-pipeline-launch
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipelines
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pipelines
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RNASeq
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RNASeq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-scripts-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the scripts are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-analysis-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup analysis folder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup analysis folder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-used-by-run_rnaseq_irissh-and-the-finalize-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files used by run_rnaseq_iris.sh and the finalize step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-file-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request file fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-inputcsv-and-contrastscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generating input.csv and contrasts.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-finalize-step-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the finalize step does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rerunning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rerunning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../musvar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MusVar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scrna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    scRNA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../automation/fastq-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fastq sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-scripts-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the scripts are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-analysis-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup analysis folder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup analysis folder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-used-by-run_rnaseq_irissh-and-the-finalize-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files used by run_rnaseq_iris.sh and the finalize step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-file-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request file fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-inputcsv-and-contrastscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generating input.csv and contrasts.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-finalize-step-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the finalize step does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rerunning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rerunning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rnaseq-pipeline">RNASeq pipeline<a class="headerlink" href="#rnaseq-pipeline" title="Permanent link">&para;</a></h1>
+<p>These scripts run the BIC RNA-seq analysis. The analysis has two nextflow pipelines, which are launched one after the other by <code>run_rnaseq_iris.sh</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Pipeline</th>
+<th>Code</th>
+<th>Installed on iris</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counts (alignment, quantification, QC)</td>
+<td>bic-rnaseq</td>
+<td><a href="https://github.com/cBio-MSKCC/bic-rnaseq">github.com/cBio-MSKCC/bic-rnaseq</a></td>
+<td><code>/usersoftware/core001/common/bic/internal/bic-rnaseq/dev</code></td>
+</tr>
+<tr>
+<td>Differential expression (and optional GSEA)</td>
+<td>bic-differentialabundance</td>
+<td><a href="https://github.com/cBio-MSKCC/bic-differentialabundance">github.com/cBio-MSKCC/bic-differentialabundance</a></td>
+<td><code>/usersoftware/core001/common/bic/internal/bic-differentialabundance/dev</code></td>
+</tr>
+</tbody>
+</table>
+<p>The installed paths are set at the top of <code>run_rnaseq_iris.sh</code> (<code>bic_rnaseq</code> and <code>bic_diff</code>).</p>
+<h2 id="where-the-scripts-are">Where the scripts are<a class="headerlink" href="#where-the-scripts-are" title="Permanent link">&para;</a></h2>
+<p>All scripts below are in this directory (<code>rnaseq/</code>) unless noted.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_rnaseq_iris.sh</code></td>
+<td>Main launcher. Submits the bic-rnaseq job, one bic-differentialabundance job per <code>contrasts*.csv</code>, and the finalize job to slurm. Must be run on <code>islogin01.mskcc.org</code>.</td>
+</tr>
+<tr>
+<td><code>rsync_summary_finalize.sh</code></td>
+<td>Finalize job, submitted by <code>run_rnaseq_iris.sh</code>. See <a href="#what-the-finalize-step-does">What the finalize step does</a>.</td>
+</tr>
+<tr>
+<td><code>bicdelivery_summary.py</code></td>
+<td>Run by the finalize step to build the delivery summary. This creates files needed to generate bicdelivery's rnaseq summary page</td>
+</tr>
+<tr>
+<td><code>postpipeline_checks.py</code></td>
+<td>Run by the finalize step. Checks for expected output files, that the genome in the request file matches the genome that was run, that all samples are in the merged counts, and that DE results exist for the groups. Lines it prints that start with <code>ERROR</code> are added as a comment on the ClickUp ticket.</td>
+</tr>
+<tr>
+<td><code>close_pipeline_subtasks.py</code></td>
+<td>Run by the finalize step. Sets <code>Archive Path</code> and <code>Pipeline Version</code> on the counts ticket and closes it. Then does the same for the differential ticket, and sets <code>Delivery Path</code> and <code>Delivery URL</code> on the parent ticket.</td>
+</tr>
+<tr>
+<td><code>email_delivery_template.sh</code></td>
+<td>Sends the delivery email. Needs <code>email_delivery_config.sh</code>, which you create by copying <code>email_delivery_config.sh.dist</code> and customizing it.</td>
+</tr>
+<tr>
+<td><code>manual_rsync_close.sh</code></td>
+<td>[I_DON'T_KNOW] (when to use this instead of <code>rsync_only</code>)</td>
+</tr>
+<tr>
+<td><code>rsync_excludes.txt</code></td>
+<td>Files and directories excluded from both rsyncs.</td>
+</tr>
+</tbody>
+</table>
+<p>The automation that creates the analysis folder and starts these scripts is described on the <a href="../../automation/">Automation</a> page.</p>
+<h2 id="setup-analysis-folder">Setup analysis folder<a class="headerlink" href="#setup-analysis-folder" title="Permanent link">&para;</a></h2>
+<p>The analysis folder is created either by the <code>auto_start</code> scripts or by hand. In both cases <code>run_rnaseq_iris.sh</code> expects the folder to contain the files below.</p>
+<h3 id="files-used-by-run_rnaseq_irissh-and-the-finalize-step">Files used by <code>run_rnaseq_iris.sh</code> and the finalize step<a class="headerlink" href="#files-used-by-run_rnaseq_irissh-and-the-finalize-step" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Required</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;project&gt;_request.txt</code></td>
+<td>Yes</td>
+<td>Passed to <code>run_rnaseq_iris.sh</code> as the first argument. Read for the genome build and run number, and by the finalize step for delivery.</td>
+</tr>
+<tr>
+<td><code>input.csv</code></td>
+<td>Yes</td>
+<td>The sample sheet. Passed as <code>--input</code> to both pipelines, and copied to <code>project_files</code> by the finalize step (the finalize step fails if it is missing).</td>
+</tr>
+<tr>
+<td><code>&lt;project&gt;_sample_mapping.txt</code></td>
+<td>Yes (for finalize)</td>
+<td>Copied to <code>project_files</code> by the finalize step.</td>
+</tr>
+<tr>
+<td><code>contrasts*.csv</code></td>
+<td>No</td>
+<td>One differential expression job is run for each file. The file name (without <code>.csv</code>) is used as the study name. If there are no <code>contrasts*.csv</code> files, no DE jobs are run.</td>
+</tr>
+<tr>
+<td><code>gsea_gene_sets.txt</code></td>
+<td>No</td>
+<td>If present, GSEA is run. One gene set file path per line.</td>
+</tr>
+<tr>
+<td><code>*_sample_key*.txt</code></td>
+<td>No</td>
+<td>Copied to <code>project_files</code> by the finalize step.</td>
+</tr>
+<tr>
+<td><code>*_sample_comparison*.txt</code></td>
+<td>No</td>
+<td>Copied to <code>project_files</code> by the finalize step.</td>
+</tr>
+<tr>
+<td><code>clickup_task_id.txt</code></td>
+<td>No</td>
+<td>Written by <code>auto_start</code>. The finalize step reads it to find the ticket to update. If it is missing, the ticket is not updated.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>input.csv</code> and <code>contrasts*.csv</code> are generated by <code>pfg_to_nf_files.py</code>. See <a href="#generating-inputcsv-and-contrastscsv">Generating input.csv and contrasts.csv</a>.</li>
+</ul>
+<h3 id="request-file-fields">Request file fields<a class="headerlink" href="#request-file-fields" title="Permanent link">&para;</a></h3>
+<p>These fields are read from the request file by the scripts in this directory:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Read by</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Build</code></td>
+<td><code>run_rnaseq_iris.sh</code>, finalize</td>
+<td>Must be one of <code>hg19</code>, <code>hg38</code>, <code>mm10</code>, <code>mm39</code>, <code>hg38_mm39</code>. Mapped to the <code>&lt;build&gt;_local</code> genome. To add a genome, set it up in the nextflow config for both pipelines and add it to <code>genome_map</code> in <code>run_rnaseq_iris.sh</code>.</td>
+</tr>
+<tr>
+<td><code>RunNumber</code></td>
+<td><code>run_rnaseq_iris.sh</code>, finalize</td>
+<td>Zero-padded to three digits. The output directory is <code>r_&lt;run number&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>PI</code>, <code>Investigator</code></td>
+<td>finalize</td>
+<td>Used to build the delivery path. The finalize step exits without delivering if either is missing.</td>
+</tr>
+<tr>
+<td><code>ProjectID</code></td>
+<td>finalize</td>
+<td>Used in the delivery path and the delivery email.</td>
+</tr>
+<tr>
+<td><code>Investigator_Name</code></td>
+<td>finalize</td>
+<td>Used in the delivery email.</td>
+</tr>
+<tr>
+<td><code>DeliverTo_Email</code>, <code>PI_E-mail</code>, <code>Investigator_E-mail</code></td>
+<td>finalize</td>
+<td>The delivery email goes to the unique addresses from these fields.</td>
+</tr>
+<tr>
+<td><code>Pipelines</code></td>
+<td>finalize</td>
+<td>Optional. If it contains <code>Fusion-Forte</code>, the delivery email is skipped.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generating-inputcsv-and-contrastscsv">Generating input.csv and contrasts.csv<a class="headerlink" href="#generating-inputcsv-and-contrastscsv" title="Permanent link">&para;</a></h3>
+<p><code>input.csv</code> and <code>contrasts.csv</code> are not written by hand. They are created by <code>pfg_to_nf_files.py</code>, which is in the <a href="https://github.com/cBio-MSKCC/project_file_generation">project_file_generation</a> (PFG) repository and is run inside the PFG container (<code>/pfg/pfg_to_nf_files.py</code>). The script takes the sample mapping file, the sample key and the sample comparisons, and generates the nf-core style <code>input.csv</code> and <code>contrasts.csv</code> files for the bic-rnaseq and bic-differentialabundance pipelines.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*_sample_mapping.txt</code></td>
+<td><code>-m</code></td>
+</tr>
+<tr>
+<td><code>*_sample_key*.txt</code> (optional)</td>
+<td><code>--key</code></td>
+</tr>
+<tr>
+<td><code>*_sample_comparisons*.txt</code> (optional)</td>
+<td><code>--comparisons</code></td>
+</tr>
+</tbody>
+</table>
+<p>The other options <code>auto_start</code> passes are <code>-s &lt;strand&gt;</code>, <code>-b &lt;build&gt;</code>, and <code>--dir &lt;analysis directory&gt;</code>, which is where the files are written.</p>
+<p><code>auto_start</code> runs this for you once the fastq files have been synced (see the <a href="../../automation/">Automation</a> page). The command it runs is:</p>
+<div class="highlight"><pre><span></span><code>python /pfg/pfg_to_nf_files.py -m &lt;mapping file&gt; -s &lt;strand&gt; -b &lt;build&gt; --dir &lt;analysis directory&gt; [--key &lt;sample key files&gt;] [--comparisons &lt;sample comparison files&gt;]
+</code></pre></div>
+<h2 id="running">Running<a class="headerlink" href="#running" title="Permanent link">&para;</a></h2>
+<p>On <code>islogin01.mskcc.org</code> only:</p>
+<div class="highlight"><pre><span></span><code>run_rnaseq_iris.sh &lt;request file&gt; &lt;analysis directory&gt; &lt;email&gt; &lt;rsync_dir&gt; [DE_only] [rsync_only] [transcript] [priority] [&lt;additional fasta&gt;.fa]
+</code></pre></div>
+<p>Where:
+- <code>request file</code> is the full path to the request file.
+- <code>analysis directory</code> is the full path to the analysis folder (see <a href="#setup-analysis-folder">Setup analysis folder</a>).
+- <code>email</code> is your MSK email. It is used for the differential expression failure emails (<code>--email_on_fail</code>) and for the finalize job's slurm mail.
+- <code>rsync_dir</code> is the directory the analysis folder is rsynced to for local archiving, not for delivery. Pass <code>""</code> to skip the rsync and finalize step.
+- The optional arguments must be given in the order shown. Each one is only recognized if it is next in the list.
+    - <code>DE_only</code> skips the bic-rnaseq job and runs only the differential expression jobs, then the finalize job.
+    - <code>rsync_only</code> skips both pipelines and runs only the finalize job.
+    - <code>transcript</code> uses <code>params.bic.transcript.yml</code> instead of <code>params.bic.yml</code> for bic-rnaseq.
+    - <code>priority</code> submits the jobs with <code>--qos=priority</code>.
+    - A file name ending in <code>.fa</code> is passed to bic-rnaseq as <code>--additional_fasta</code>. This is for transgenes</p>
+<p>The command that was submitted is printed to the terminal. If the script was started by <code>auto_start</code>, the output is in <code>start_pipeline.log</code> in the analysis folder.</p>
+<h3 id="what-the-finalize-step-does">What the finalize step does<a class="headerlink" href="#what-the-finalize-step-does" title="Permanent link">&para;</a></h3>
+<p><code>rsync_summary_finalize.sh</code> does these things in order:</p>
+<ol>
+<li>If a GSEA report directory exists, links its <code>index.html</code> files so they are easy to find.</li>
+<li>Copies the mapping file, request file, <code>input.csv</code>, and any sample key, sample comparison and contrasts files to <code>&lt;outdir&gt;/project_files</code>.</li>
+<li>Runs <code>bicdelivery_summary.py</code>.</li>
+<li>Rsyncs the analysis folder to <code>rsync_dir</code>.</li>
+<li>Runs <code>postpipeline_checks.py</code>.</li>
+<li>Rsyncs the output directory to the delivery directory <code>/data1/core002/res/bic/results/&lt;PI&gt;/&lt;Investigator&gt;/&lt;ProjectID&gt;/</code>.</li>
+<li>Adds the project permissions command to the bicdelivery queue (<code>/data1/core001/work/bic/bot01/queues/isvzeta_queue.txt</code>).</li>
+<li>Removes the fastq files for the project from <code>/data1/core001/CACHE/igo</code>.</li>
+<li>Sends the delivery email, unless <code>Pipelines</code> in the request file contains <code>Fusion-Forte</code>.</li>
+<li>Gets the pipeline versions from the output, and runs <code>close_pipeline_subtasks.py</code> to update and close the ClickUp tickets (only if <code>clickup_task_id.txt</code> exists).</li>
+</ol>
+<h2 id="rerunning">Rerunning<a class="headerlink" href="#rerunning" title="Permanent link">&para;</a></h2>
+<p>Use the same run script with the matching option. For more on running the pipeline by hand, see the <a href="https://app.clickup.com/9006020830/v/dc/8ccty6y-2053/8ccty6y-3273">ClickUp documentation</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bic-rnaseq died</td>
+<td>Run <code>run_rnaseq_iris.sh</code> again without options. Both nextflow commands use <code>-resume</code>, so they can reuse the cached work in <code>&lt;analysis directory&gt;/work</code>. Whether the work directory is still there after a run: [I_DON'T_KNOW]</td>
+</tr>
+<tr>
+<td>Differential expression needs to be rerun (or contrasts changed)</td>
+<td>Run with <code>DE_only</code>. It runs one job for every <code>contrasts*.csv</code> in the analysis folder, then the finalize job.</td>
+</tr>
+<tr>
+<td>The finalize or rsync step failed</td>
+<td>Run with <code>rsync_only</code>.</td>
+</tr>
+<tr>
+<td>The automation stopped with an email</td>
+<td>Fix the problem named in the email, then uncheck <code>Email Alerted</code> on the ticket. The next <code>find_and_start.sh</code> run will pick the ticket up again.</td>
+</tr>
+<tr>
+<td>The run path or archive path already exists</td>
+<td>Remove the directory named in the email, then uncheck <code>Email Alerted</code>.</td>
+</tr>
+<tr>
+<td>Restart the automation for a finished or running project</td>
+<td>Delete the project folders in the work dir and the rsync dir. Clear the fields that were filled in when the run started (<code>Run Path</code> and <code>Archive Path</code>) on the ticket and its siblings, which is optional. Set the counts ticket and its sibling tickets back to <code>to do</code>. Uncheck <code>Email Alerted</code> if it is checked.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "stable", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -44,5 +44,5 @@ jobs:
       - name: Deploy stable docs
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          mike deploy --push --update-aliases stable stable
+          mike deploy --push --update-aliases main stable
           mike set-default --push stable
